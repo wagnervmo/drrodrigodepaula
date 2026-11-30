@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar no grupo — Dr. Rodrigo de Paula</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101216;color:#F2EEE7;font-family:'DM Sans',sans-serif}
+a{color:#C9AE80}a:hover{color:#E2CBA1}
+.wrap{min-height:100vh;background:radial-gradient(ellipse 55% 60% at 80% 20%,#22262E 0%,#14171C 55%,#101216 100%);display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px clamp(22px,4vw,56px)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:#F2EEE7;text-decoration:none}
+.bar{height:2px;background:#22262E;margin:0 clamp(22px,4vw,56px)}
+.bar div{height:2px;width:0;background:#C9AE80;transition:width .4s ease}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:clamp(48px,9vh,110px) clamp(22px,4vw,40px) 80px}
+.kick{margin:0;font-size:14px;color:#C9AE80}
+h1{margin:16px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,5vw,62px);line-height:1.02}
+h1 em{color:#E2CBA1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 32px;margin-top:48px}
+label.f{display:flex;flex-direction:column;font-size:13px;color:#7D828C}
+.fld{width:100%;height:58px;padding:0 4px;background:transparent;border:0;border-bottom:1px solid #3A3F49;color:#F2EEE7;font:20px 'DM Sans',sans-serif}
+.fld:focus{outline:none;border-bottom-color:#C9AE80}
+.fld::placeholder{color:#6B707A}
+.lgpd{display:flex;gap:12px;align-items:flex-start;margin-top:36px;font-size:14px;line-height:1.55;color:#A9AEB8}
+.lgpd input{accent-color:#C9AE80;width:18px;height:18px;margin:2px 0 0;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:58px;padding:0 34px;background:#C9AE80;color:#101216;text-decoration:none;font:600 13px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;border:0;cursor:pointer}
+.btn:hover{background:#E2CBA1;color:#101216}
+.err{font-size:14px;color:#E2A38F;margin-left:20px}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:44px}
+.opt{display:flex;align-items:center;gap:20px;width:100%;padding:20px 24px;border:1px solid #31353E;border-radius:14px;background:transparent;font:18px 'DM Sans',sans-serif;color:#F2EEE7;text-align:left;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:#C9AE80;background:#171A20;outline:none}
+.opt span{width:34px;height:34px;flex:none;border:1px solid #3A3F49;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#C9AE80}
+.back{background:none;border:0;cursor:pointer;margin-top:32px;font:14px 'DM Sans',sans-serif;color:#7D828C;padding:0}
+.lead{margin:28px 0 0;max-width:520px;font-size:18px;line-height:1.7;color:#C9CCD2}
+footer{padding:24px clamp(22px,4vw,56px);font-size:12px;color:#6B707A}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="index.html">Rodrigo de Paula</a><span id="step" style="font-size:14px;color:#7D828C">01 / 05</span></header>
+<div class="bar" aria-hidden="true"><div id="prog"></div></div>
+<main>
+<section id="s0">
+<p class="kick">Leva menos de 1 minuto</p>
+<h1>Antes de tudo, <em>como podemos te chamar?</em></h1>
+<div class="grid">
+<label class="f">Nome<input class="fld" id="nome" type="text" placeholder="Seu nome completo" autocomplete="name"></label>
+<label class="f">WhatsApp<input class="fld" id="zap" type="tel" placeholder="(00) 00000-0000" autocomplete="tel"></label>
+<label class="f">E-mail<input class="fld" id="email" type="email" placeholder="voce@email.com" autocomplete="email"></label>
+<label class="f">Cidade<input class="fld" id="cidade" type="text" placeholder="Onde você mora"></label>
+</div>
+<label class="lgpd"><input type="checkbox" id="lgpd">Concordo em receber contato da equipe e com a Política de Privacidade.</label>
+<div style="margin-top:44px;display:flex;align-items:center;flex-wrap:wrap;gap:12px">
+<button type="button" class="btn" id="go">Continuar <span aria-hidden="true">→</span></button><span class="err" id="err" hidden></span>
+</div>
+</section>
+<section id="sq" hidden>
+<p class="kick" id="hi"></p>
+<h1 id="qt"></h1>
+<div class="opts" id="opts"></div>
+<button type="button" class="back" id="back">← Voltar</button>
+</section>
+<section id="send" hidden>
+<p class="kick">Enviando…</p>
+</section>
+</main>
+<footer>Seus dados são usados só para o contato da equipe do Dr. Rodrigo de Paula.</footer>
+</div>
+<script>
+/* ===== CONFIGURAÇÃO =====
+   RD_PUBLIC_TOKEN: token público da conta RD Station Marketing
+   (RD Station > Integrações > Tokens de API > token público).
+   Enquanto estiver vazio, as respostas não são enviadas a lugar nenhum. */
+var RD_PUBLIC_TOKEN = '';
+var RD_CONVERSION_ID = 'lp-deep-plane-grupo';
+/* ======================== */
+var Q=[
+ {id:'cf_incomodo',t:'O que mais te incomoda no rosto hoje?',o:['Papada e pescoço','Contorno da mandíbula (“buldogue”)','Sulcos e bigode chinês','Pálpebras caídas ou bolsas','Aparência cansada em geral']},
+ {id:'cf_procedimento_anterior',t:'Você já fez algum procedimento no rosto?',o:['Botox, preenchimento ou fios, e não resolve mais','Já fiz cirurgia antes','Nunca fiz nada']},
+ {id:'cf_prazo_cirurgia',t:'Quando você pretende fazer a cirurgia?',o:['Nos próximos 3 meses','Em 3 a 6 meses','Este ano ou no próximo','Só estou pesquisando']},
+ {id:'cf_deslocamento',t:'Você consegue vir até o HP+ para a consulta e a cirurgia?',o:['Moro perto','Consigo viajar','Seria difícil']}
+];
+var step=0, ans={}, total=Q.length+1, $=function(i){return document.getElementById(i)};
+function first(){return ($('nome').value.trim().split(' ')[0]||'')}
+function render(){
+  $('step').textContent=step>Q.length?'Concluído':('0'+(step+1)+' / 0'+total);
+  $('prog').style.width=Math.min(100,step/total*100)+'%';
+  $('s0').hidden=step!==0; $('sq').hidden=!(step>=1&&step<=Q.length); $('send').hidden=step<=Q.length;
+  if(step>=1&&step<=Q.length){
+    var q=Q[step-1]; $('hi').textContent=first()?first()+',':''; $('qt').textContent=q.t;
+    var box=$('opts'); box.innerHTML='';
+    q.o.forEach(function(label,i){var b=document.createElement('button');b.type='button';b.className='opt';
+      var k=document.createElement('span');k.textContent='ABCDE'[i];b.appendChild(k);b.appendChild(document.createTextNode(label));
+      b.onclick=function(){ans[q.id]=label;step++;if(step>Q.length)finish();else render();};box.appendChild(b);});
+    box.firstChild.focus({preventScroll:true});
+  }
+  window.scrollTo(0,0);
+}
+$('go').onclick=function(){
+  var e=$('err');
+  if(!$('nome').value.trim()||!$('zap').value.trim()){e.textContent='Preencha seu nome e WhatsApp para continuar.';e.hidden=false;return;}
+  if(!$('email').value.trim()){e.textContent='Preencha seu e-mail para continuar.';e.hidden=false;return;}
+  if(!$('lgpd').checked){e.textContent='Marque o aceite para continuar.';e.hidden=false;return;}
+  e.hidden=true;step=1;render();
+};
+$('back').onclick=function(){step=Math.max(0,step-1);render();};
+function finish(){
+  render();
+  var payload={conversion_identifier:RD_CONVERSION_ID,name:$('nome').value.trim(),email:$('email').value.trim(),mobile_phone:$('zap').value.trim(),city:$('cidade').value.trim()};
+  for(var k in ans)payload[k]=ans[k];
+  var done=function(){location.href='obrigado.html';};
+  if(!RD_PUBLIC_TOKEN){done();return;}
+  fetch('https://api.rd.services/platform/conversions?api_key='+encodeURIComponent(RD_PUBLIC_TOKEN),{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({event_type:'CONVERSION',event_family:'CDP',payload:payload})
+  }).then(done,done);
+}
+render();
+</script>
+</body>
+</html>
