@@ -10,7 +10,7 @@ Site estático (HTML, CSS e JS puros).
 - `.htaccess` — HTTPS obrigatório e cabeçalhos de segurança (HostGator / Apache)
 
 ## Publicação na HostGator (automática)
-A cada atualização da branch `main`, o GitHub envia o site para a pasta `public_html/` da HostGator por FTPS.
+A cada atualização da branch `main`, o GitHub envia o site por FTPS para a pasta da conta FTP (crie a conta FTP com Diretório = `public_html`).
 Para ativar, crie três segredos em **Settings → Secrets and variables → Actions → New repository secret**:
 
 | Nome | Valor |

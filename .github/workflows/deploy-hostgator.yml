@@ -38,7 +38,8 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./
-          server-dir: public_html/
+          # A conta FTP já entra direto na pasta do site (Diretório = public_html no cPanel)
+          server-dir: ./
           exclude: |
             **/.git*
             **/.git*/**
