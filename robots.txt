@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /formulario.html
+Disallow: /obrigado.html

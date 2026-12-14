@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrar no grupo — Dr. Rodrigo de Paula</title>
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap" rel="stylesheet">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101216;color:#F2EEE7;font-family:'DM Sans',sans-serif}
@@ -48,12 +49,13 @@ footer{padding:24px clamp(22px,4vw,56px);font-size:12px;color:#6B707A}
 <p class="kick">Leva menos de 1 minuto</p>
 <h1>Antes de tudo, <em>como podemos te chamar?</em></h1>
 <div class="grid">
-<label class="f">Nome<input class="fld" id="nome" type="text" placeholder="Seu nome completo" autocomplete="name"></label>
-<label class="f">WhatsApp<input class="fld" id="zap" type="tel" placeholder="(00) 00000-0000" autocomplete="tel"></label>
-<label class="f">E-mail<input class="fld" id="email" type="email" placeholder="voce@email.com" autocomplete="email"></label>
-<label class="f">Cidade<input class="fld" id="cidade" type="text" placeholder="Onde você mora"></label>
+<label class="f">Nome<input class="fld" id="nome" type="text" placeholder="Seu nome completo" autocomplete="name" maxlength="80" required></label>
+<label class="f">WhatsApp<input class="fld" id="zap" type="tel" inputmode="tel" placeholder="(00) 00000-0000" autocomplete="tel" maxlength="20" required></label>
+<label class="f">E-mail<input class="fld" id="email" type="email" placeholder="voce@email.com" autocomplete="email" maxlength="120" required></label>
+<label class="f">Cidade<input class="fld" id="cidade" type="text" placeholder="Onde você mora" autocomplete="address-level2" maxlength="60"></label>
 </div>
-<label class="lgpd"><input type="checkbox" id="lgpd">Concordo em receber contato da equipe e com a Política de Privacidade.</label>
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Empresa<input type="text" id="empresa" name="empresa" tabindex="-1" autocomplete="off"></label></div>
+<label class="lgpd"><input type="checkbox" id="lgpd"><span>Concordo em receber contato da equipe e com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
 <div style="margin-top:44px;display:flex;align-items:center;flex-wrap:wrap;gap:12px">
 <button type="button" class="btn" id="go">Continuar <span aria-hidden="true">→</span></button><span class="err" id="err" hidden></span>
 </div>
@@ -68,58 +70,8 @@ footer{padding:24px clamp(22px,4vw,56px);font-size:12px;color:#6B707A}
 <p class="kick">Enviando…</p>
 </section>
 </main>
-<footer>Seus dados são usados só para o contato da equipe do Dr. Rodrigo de Paula.</footer>
+<footer>Seus dados são usados só para o contato da equipe do Dr. Rodrigo de Paula. <a href="privacidade.html">Política de Privacidade</a></footer>
 </div>
-<script>
-/* ===== CONFIGURAÇÃO =====
-   RD_PUBLIC_TOKEN: token público da conta RD Station Marketing
-   (RD Station > Integrações > Tokens de API > token público).
-   Enquanto estiver vazio, as respostas não são enviadas a lugar nenhum. */
-var RD_PUBLIC_TOKEN = '';
-var RD_CONVERSION_ID = 'lp-deep-plane-grupo';
-/* ======================== */
-var Q=[
- {id:'cf_incomodo',t:'O que mais te incomoda no rosto hoje?',o:['Papada e pescoço','Contorno da mandíbula (“buldogue”)','Sulcos e bigode chinês','Pálpebras caídas ou bolsas','Aparência cansada em geral']},
- {id:'cf_procedimento_anterior',t:'Você já fez algum procedimento no rosto?',o:['Botox, preenchimento ou fios, e não resolve mais','Já fiz cirurgia antes','Nunca fiz nada']},
- {id:'cf_prazo_cirurgia',t:'Quando você pretende fazer a cirurgia?',o:['Nos próximos 3 meses','Em 3 a 6 meses','Este ano ou no próximo','Só estou pesquisando']},
- {id:'cf_deslocamento',t:'Você consegue vir até o HP+ para a consulta e a cirurgia?',o:['Moro perto','Consigo viajar','Seria difícil']}
-];
-var step=0, ans={}, total=Q.length+1, $=function(i){return document.getElementById(i)};
-function first(){return ($('nome').value.trim().split(' ')[0]||'')}
-function render(){
-  $('step').textContent=step>Q.length?'Concluído':('0'+(step+1)+' / 0'+total);
-  $('prog').style.width=Math.min(100,step/total*100)+'%';
-  $('s0').hidden=step!==0; $('sq').hidden=!(step>=1&&step<=Q.length); $('send').hidden=step<=Q.length;
-  if(step>=1&&step<=Q.length){
-    var q=Q[step-1]; $('hi').textContent=first()?first()+',':''; $('qt').textContent=q.t;
-    var box=$('opts'); box.innerHTML='';
-    q.o.forEach(function(label,i){var b=document.createElement('button');b.type='button';b.className='opt';
-      var k=document.createElement('span');k.textContent='ABCDE'[i];b.appendChild(k);b.appendChild(document.createTextNode(label));
-      b.onclick=function(){ans[q.id]=label;step++;if(step>Q.length)finish();else render();};box.appendChild(b);});
-    box.firstChild.focus({preventScroll:true});
-  }
-  window.scrollTo(0,0);
-}
-$('go').onclick=function(){
-  var e=$('err');
-  if(!$('nome').value.trim()||!$('zap').value.trim()){e.textContent='Preencha seu nome e WhatsApp para continuar.';e.hidden=false;return;}
-  if(!$('email').value.trim()){e.textContent='Preencha seu e-mail para continuar.';e.hidden=false;return;}
-  if(!$('lgpd').checked){e.textContent='Marque o aceite para continuar.';e.hidden=false;return;}
-  e.hidden=true;step=1;render();
-};
-$('back').onclick=function(){step=Math.max(0,step-1);render();};
-function finish(){
-  render();
-  var payload={conversion_identifier:RD_CONVERSION_ID,name:$('nome').value.trim(),email:$('email').value.trim(),mobile_phone:$('zap').value.trim(),city:$('cidade').value.trim()};
-  for(var k in ans)payload[k]=ans[k];
-  var done=function(){location.href='obrigado.html';};
-  if(!RD_PUBLIC_TOKEN){done();return;}
-  fetch('https://api.rd.services/platform/conversions?api_key='+encodeURIComponent(RD_PUBLIC_TOKEN),{
-    method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({event_type:'CONVERSION',event_family:'CDP',payload:payload})
-  }).then(done,done);
-}
-render();
-</script>
+<script src="assets/js/form.js" defer></script>
 </body>
 </html>

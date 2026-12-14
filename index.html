@@ -2,10 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. Rodrigo de Paula — Deep Plane Facelift e cirurgia da face</title>
 <meta name="description" content="Deep Plane Facelift e cirurgias da face com o Dr. Rodrigo de Paula, no HP+ Hospital Pensado em Você.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 body{margin:0;background:#101216}
 a{color:#C9AE80}a:hover{color:#E2CBA1}
@@ -287,40 +288,10 @@ html{scroll-behavior:smooth}
 
 <footer class="pad" style="background:#0B0D10;padding:56px;color:#7D828C;font-size:13px;line-height:1.7;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px">
 <div><div class="sf" style="font-size:26px;color:#F2EEE7">Rodrigo de Paula</div><div>Cirurgião bucomaxilofacial · CRO [00000] · Especialista em CTBMF</div></div>
-<div style="max-width:460px"><div style="color:#C9CCD2">HP+ · Hospital Pensado em Você · Rua 11 de Setembro, 471 · Vila Rosa Pires</div><div>Os resultados variam de pessoa para pessoa. A indicação de qualquer procedimento depende de avaliação individual.</div></div>
+<div style="max-width:460px"><div style="color:#C9CCD2">HP+ · Hospital Pensado em Você · Rua 11 de Setembro, 471 · Vila Rosa Pires</div><div>Os resultados variam de pessoa para pessoa. A indicação de qualquer procedimento depende de avaliação individual. <a href="privacidade.html" style="color:#A9AEB8">Política de Privacidade</a></div></div>
 </footer>
 
 </div>
-<script>
-(function(){
-/* ---- antes e depois ---- */
-var cases=[['assets/caso1-antes.webp','assets/caso1-depois.webp','Caso 01'],['assets/caso2-antes.webp','assets/caso2-depois.webp','Caso 02'],['assets/caso3-antes.webp','assets/caso3-depois.webp','Caso 03']];
-var ba=document.getElementById('ba'),r=document.getElementById('ba-range'),dep=document.getElementById('ba-depois'),ant=document.getElementById('ba-antes'),line=document.getElementById('ba-line'),knob=document.getElementById('ba-knob');
-function set(v){v=Math.max(0,Math.min(100,v));dep.style.clipPath='inset(0 0 0 '+v+'%)';line.style.left=v+'%';knob.style.left=v+'%';r.value=v;}
-function fromX(x){var b=ba.getBoundingClientRect();set((x-b.left)/b.width*100);}
-var drag=false,sx=0,sy=0,dir=null;
-ba.addEventListener('pointerdown',function(e){drag=true;sx=e.clientX;sy=e.clientY;dir=e.pointerType==='mouse'?'x':null;if(dir==='x'){ba.setPointerCapture(e.pointerId);fromX(e.clientX);}});
-ba.addEventListener('pointermove',function(e){if(!drag)return;if(!dir){var dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dx<6&&dy<6)return;dir=dx>dy?'x':'y';if(dir==='x')ba.setPointerCapture(e.pointerId);}if(dir==='x')fromX(e.clientX);});
-['pointerup','pointercancel'].forEach(function(ev){ba.addEventListener(ev,function(e){if(drag&&!dir)fromX(e.clientX);drag=false;dir=null;});});
-r.addEventListener('input',function(){set(+r.value)});
-var btns=document.querySelectorAll('.ba-btn');
-btns.forEach(function(b){b.addEventListener('click',function(){var c=cases[+b.dataset.caso];ant.src=c[0];dep.src=c[1];ant.alt='Antes — '+c[2];dep.alt='Depois — '+c[2];set(50);btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});});});
-/* ---- perguntas ---- */
-document.querySelectorAll('details.faq').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('details.faq').forEach(function(o){if(o!==d)o.open=false})})});
-/* ---- carrossel do hospital ---- */
-var tr=document.getElementById('hp-track'),slides=tr.children,n=slides.length,dots=document.getElementById('hp-dots'),cur=0,timer;
-for(var k=0;k<n;k++){(function(k){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Foto '+(k+1));d.onclick=function(){go(k);stop();};dots.appendChild(d);})(k);}
-function mark(){[].forEach.call(dots.children,function(d,k){d.setAttribute('aria-current',k===cur)});}
-function go(k){cur=(k+n)%n;tr.scrollTo({left:cur*tr.clientWidth,behavior:'smooth'});mark();}
-tr.addEventListener('scroll',function(){var k=Math.round(tr.scrollLeft/tr.clientWidth);if(k!==cur){cur=k;mark();}},{passive:true});
-document.getElementById('hp-prev').onclick=function(){go(cur-1);stop();};
-document.getElementById('hp-next').onclick=function(){go(cur+1);stop();};
-function stop(){clearInterval(timer);}
-tr.addEventListener('pointerdown',stop,{passive:true});
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){go(cur+1)},5500);}
-window.addEventListener('resize',function(){tr.scrollLeft=cur*tr.clientWidth;});
-mark();
-})();
-</script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

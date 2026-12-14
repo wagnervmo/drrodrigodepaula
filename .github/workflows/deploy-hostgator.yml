@@ -1,0 +1,47 @@
+name: Publicar na HostGator
+
+# Publica o site na HostGator a cada atualização da branch main.
+# Também pode ser disparado à mão em Actions > "Publicar na HostGator" > Run workflow.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-hostgator
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      # Os três segredos são criados em Settings > Secrets and variables > Actions.
+      FTP_CONFIGURADO: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+    steps:
+      - name: Aviso se o FTP ainda não foi configurado
+        if: env.FTP_CONFIGURADO != 'true'
+        run: echo "::notice::Segredos FTP_SERVER, FTP_USERNAME e FTP_PASSWORD ainda não configurados. Nada foi publicado."
+
+      - name: Baixar o site
+        if: env.FTP_CONFIGURADO == 'true'
+        uses: actions/checkout@v4
+
+      - name: Enviar para a HostGator (FTPS)
+        if: env.FTP_CONFIGURADO == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./
+          server-dir: public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .github/**
+            README.md
