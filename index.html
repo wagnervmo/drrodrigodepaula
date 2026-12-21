@@ -282,7 +282,7 @@ html{scroll-behavior:smooth}
 <h2 class="sf" style="margin:36px 0 0;font-size:clamp(46px,5.6vw,84px);line-height:.96;font-weight:300">A próxima agenda sai <em style="color:#E2CBA1">primeiro no grupo.</em></h2>
 <p style="margin:30px 0 0;max-width:520px;font-size:18px;line-height:1.7;color:#C9CCD2">Responda quatro perguntas rápidas sobre o seu caso e receba o acesso ao grupo com a condição exclusiva.</p>
 <a href="formulario.html" class="btn" style="margin-top:44px;min-height:62px;padding:0 44px">Quero entrar no grupo <span aria-hidden="true">→</span></a>
-<p style="margin:22px 0 0;font-size:14px;color:#7D828C">Grupo só de avisos: apenas a equipe envia mensagens e o seu número fica protegido.</p>
+<p style="margin:22px 0 0;font-size:14px;color:#7D828C">Grupo de avisos: a visibilidade do seu número depende das configurações do WhatsApp e do grupo.</p>
 </div>
 </section>
 
@@ -293,5 +293,19 @@ html{scroll-behavior:smooth}
 
 </div>
 <script src="assets/js/site.js" defer></script>
+<script>
+/* Preserva a origem da campanha entre as páginas, sem enviar identificadores à Meta. */
+(function(){
+  var q=new URLSearchParams(location.search);
+  var campaign=new URLSearchParams();
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
+    var v=q.get(k);if(v){campaign.set(k,v.slice(0,250));}
+  });
+  if(!campaign.toString()){return;}
+  document.querySelectorAll('a[href="formulario.html"]').forEach(function(a){
+    a.href='formulario.html?'+campaign.toString();
+  });
+})();
+</script>
 </body>
 </html>
