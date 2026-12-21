@@ -1,10 +1,5 @@
-/* ===== CONFIGURAÇÃO =====
-   RD_PUBLIC_TOKEN: token público da conta RD Station Marketing
-   (RD Station > Integrações > Tokens de API > token público).
-   Enquanto estiver vazio, as respostas não são enviadas a lugar nenhum. */
-var RD_PUBLIC_TOKEN = '';
-var RD_CONVERSION_ID = 'lp-deep-plane-grupo';
-/* ======================== */
+/* Integração SprintHub — configuração da clínica, sem token privado no navegador. */
+var SPRINT_URL='https://rodrigodepauladr.sprinthub.app/js/shubfull.min.js?iname=rodrigodepauladr&burl=master';
 var Q=[
  {id:'cf_incomodo',t:'O que mais te incomoda no rosto hoje?',o:['Papada e pescoço','Contorno da mandíbula (“buldogue”)','Sulcos e bigode chinês','Pálpebras caídas ou bolsas','Aparência cansada em geral']},
  {id:'cf_procedimento_anterior',t:'Você já fez algum procedimento no rosto?',o:['Botox, preenchimento ou fios, e não resolve mais','Já fiz cirurgia antes','Nunca fiz nada']},
@@ -36,17 +31,71 @@ $('go').onclick=function(){
   e.hidden=true;step=1;render();
 };
 $('back').onclick=function(){step=Math.max(0,step-1);render();};
+/* Carrega o SDK somente depois do consentimento e do preenchimento. */
+var sprintLoading=null;
+function loadSprint(){
+  if(window.sprint && typeof window.sprint.recordLeadData==='function'){return Promise.resolve(window.sprint);}
+  if(sprintLoading){return sprintLoading;}
+  sprintLoading=new Promise(function(resolve,reject){
+    var script=document.createElement('script'), timer, poll;
+    function fail(){clearTimeout(timer);clearInterval(poll);script.remove();reject(new Error('SprintHub indisponível'));}
+    function ready(){
+      if(window.sprint && typeof window.sprint.recordLeadData==='function'){
+        clearTimeout(timer);clearInterval(poll);resolve(window.sprint);
+      }
+    }
+    script.src=SPRINT_URL;script.async=true;
+    script.onerror=fail;
+    timer=setTimeout(fail,10000);
+    poll=setInterval(ready,100);
+    document.body.appendChild(script);
+  }).catch(function(e){sprintLoading=null;throw e;});
+  return sprintLoading;
+}
 function finish(){
   render();
-  var payload={conversion_identifier:RD_CONVERSION_ID,name:$('nome').value.trim(),email:$('email').value.trim(),mobile_phone:$('zap').value.trim(),city:$('cidade').value.trim()};
-  for(var k in ans)payload[k]=ans[k];
-  var done=function(){location.href='obrigado.html';};
-  if($('empresa').value){done();return;}            /* armadilha para robôs: pessoas não veem esse campo */
-  if(sent){return;} sent=true;                       /* evita envio duplicado */
-  if(!RD_PUBLIC_TOKEN){done();return;}
-  fetch('https://api.rd.services/platform/conversions?api_key='+encodeURIComponent(RD_PUBLIC_TOKEN),{
-    method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({event_type:'CONVERSION',event_family:'CDP',payload:payload})
-  }).then(done,done);
+  if($('empresa').value){location.href='obrigado.html';return;} /* armadilha para robôs */
+  if(sent){return;}
+  if(!$('lgpd').checked){step=0;render();return;}
+  sent=true;
+  $('send-status').textContent='Enviando…';
+  $('send-retry').hidden=true;
+  var partes=$('nome').value.trim().split(/\s+/);
+  var zap=$('zap').value.replace(/\D/g,'');
+  if(zap.length<=11){zap='55'+zap;}
+  var dados={
+    firstname:partes[0]||'',
+    lastname:partes.slice(1).join(' '),
+    email:$('email').value.trim().toLowerCase(),
+    mobile:zap,
+    city:$('cidade').value.trim()
+  };
+  Q.forEach(function(q){if(ans[q.id]){dados[q.id]=ans[q.id];}});
+  /* Somente origem interna da campanha; sem identificadores publicitários individuais. */
+  if($('origem').checked){
+    var params=new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
+      var v=params.get(k);if(v){dados[k]=v.slice(0,250);}
+    });
+  }
+  function failure(){
+    sent=false;
+    $('send-status').textContent='Não conseguimos concluir o envio. Confira a sua conexão e tente novamente.';
+    $('send-retry').hidden=false;
+  }
+  function done(){location.href='obrigado.html';}
+  loadSprint().then(function(sdk){
+    try{
+      var result=sdk.recordLeadData(dados);
+      if(result && typeof result.then==='function'){result.then(done,failure);}
+      else if(result===false){failure();}
+      else{
+        /* O SDK pode não retornar confirmação. Este intervalo permite o início do envio,
+           mas o recebimento deverá ser validado no CRM antes da publicação. */
+        setTimeout(done,1200);
+      }
+    }catch(e){failure();}
+  },failure);
 }
+$('send-retry').onclick=finish;
 render();
