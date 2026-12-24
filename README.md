@@ -8,6 +8,7 @@ Site estático (HTML, CSS e JS puros).
 - `privacidade.html` — política de privacidade (LGPD)
 - `assets/` — imagens, fontes e scripts (tudo servido pelo próprio site)
 - `.htaccess` — HTTPS obrigatório e cabeçalhos de segurança (HostGator / Apache)
+- `integracoes/planilha/` — cópia opcional de cada formulário para uma planilha Google (passo a passo em `LEIA-ME.md`; não é publicado na HostGator)
 
 ## Publicação na HostGator (automática)
 A cada atualização da branch `main`, o GitHub envia o site por FTPS para a pasta da conta FTP.
