@@ -2,8 +2,8 @@
 var SPRINT_URL='https://rodrigodepauladr.sprinthub.app/js/shubfull.min.js?iname=rodrigodepauladr&burl=master';
 /* Planilha da equipe (Google Apps Script). Vazio = não envia para planilha.
    Cole aqui a URL do App da Web (termina em /exec). Veja integracoes/planilha/LEIA-ME.md. */
-var PLANILHA_URL='';
-var PLANILHA_TOKEN=''; /* opcional: o mesmo texto de TOKEN no Codigo.gs */
+var PLANILHA_URL='https://script.google.com/macros/s/AKfycbzmhvc7Y_L4i4xSjAHhv2astdVfT77xsHAZT7Ys8D36UBsQkGsKJ7Q83pb_Zeve7ptd/exec';
+var PLANILHA_TOKEN='_LxUqiAfslEvTlI-zseljbFH'; /* opcional: o mesmo texto de TOKEN no Codigo.gs */
 var Q=[
  {id:'cf_incomodo',t:'O que mais te incomoda no rosto hoje?',o:['Papada e pescoço','Contorno da mandíbula (“buldogue”)','Sulcos e bigode chinês','Pálpebras caídas ou bolsas','Aparência cansada em geral']},
  {id:'cf_procedimento_anterior',t:'Você já fez algum procedimento no rosto?',o:['Botox, preenchimento ou fios, e não resolve mais','Já fiz cirurgia antes','Nunca fiz nada']},
