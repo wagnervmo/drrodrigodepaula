@@ -27,3 +27,16 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(fu
 window.addEventListener('resize',function(){tr.scrollLeft=cur*tr.clientWidth;});
 mark();
 })();
+
+/* Preserva a origem da campanha entre as páginas, sem enviar identificadores à Meta. */
+(function(){
+  var q=new URLSearchParams(location.search);
+  var campaign=new URLSearchParams();
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
+    var v=q.get(k);if(v){campaign.set(k,v.slice(0,250));}
+  });
+  if(!campaign.toString()){return;}
+  document.querySelectorAll('a[href="formulario.html"]').forEach(function(a){
+    a.href='formulario.html?'+campaign.toString();
+  });
+})();

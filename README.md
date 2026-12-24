@@ -10,7 +10,9 @@ Site estático (HTML, CSS e JS puros).
 - `.htaccess` — HTTPS obrigatório e cabeçalhos de segurança (HostGator / Apache)
 
 ## Publicação na HostGator (automática)
-A cada atualização da branch `main`, o GitHub envia o site por FTPS para a pasta da conta FTP (crie a conta FTP com Diretório = `public_html`).
+A cada atualização da branch `main`, o GitHub envia o site por FTPS para a pasta da conta FTP.
+
+**Atenção:** `drrodrigodepaula.com.br` já tem um site WordPress no ar. A conta FTP **não** pode apontar para `public_html` (isso sobrescreveria o site principal). Crie um subdomínio no cPanel (ex.: `grupo.drrodrigodepaula.com.br`) e use a pasta dele como Diretório da conta FTP.
 Para ativar, crie três segredos em **Settings → Secrets and variables → Actions → New repository secret**:
 
 | Nome | Valor |
