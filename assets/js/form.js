@@ -1,5 +1,9 @@
 /* Integração SprintHub — configuração da clínica, sem token privado no navegador. */
 var SPRINT_URL='https://rodrigodepauladr.sprinthub.app/js/shubfull.min.js?iname=rodrigodepauladr&burl=master';
+/* Planilha da equipe (Google Apps Script). Vazio = não envia para planilha.
+   Cole aqui a URL do App da Web (termina em /exec). Veja integracoes/planilha/LEIA-ME.md. */
+var PLANILHA_URL='';
+var PLANILHA_TOKEN=''; /* opcional: o mesmo texto de TOKEN no Codigo.gs */
 var Q=[
  {id:'cf_incomodo',t:'O que mais te incomoda no rosto hoje?',o:['Papada e pescoço','Contorno da mandíbula (“buldogue”)','Sulcos e bigode chinês','Pálpebras caídas ou bolsas','Aparência cansada em geral']},
  {id:'cf_procedimento_anterior',t:'Você já fez algum procedimento no rosto?',o:['Botox, preenchimento ou fios, e não resolve mais','Já fiz cirurgia antes','Nunca fiz nada']},
@@ -52,6 +56,29 @@ function loadSprint(){
   }).catch(function(e){sprintLoading=null;throw e;});
   return sprintLoading;
 }
+/* Cópia para a planilha da equipe: em paralelo, sem esperar resposta e sem
+   interferir no envio ao SprintHub. Só uma vez por preenchimento. */
+var planilhaSent=false;
+function enviarPlanilha(dados){
+  if(!PLANILHA_URL||planilhaSent||$('empresa').value||!$('lgpd').checked||!window.fetch){return;}
+  planilhaSent=true;
+  var linha={
+    nome:$('nome').value.trim(),
+    email:dados.email,
+    whatsapp:dados.mobile,
+    cidade:dados.city,
+    pagina:location.origin+location.pathname,
+    lgpd:true
+  };
+  if(PLANILHA_TOKEN){linha.token=PLANILHA_TOKEN;}
+  Q.forEach(function(q){if(dados[q.id]){linha[q.id]=dados[q.id];}});
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(dados[k]){linha[k]=dados[k];}});
+  try{
+    fetch(PLANILHA_URL,{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(linha)})
+      .catch(function(){planilhaSent=false;}); /* falha de rede: tenta de novo no "Tentar novamente" */
+  }catch(e){planilhaSent=false;}
+}
 function finish(){
   render();
   if($('empresa').value){location.href='obrigado.html';return;} /* armadilha para robôs */
@@ -78,6 +105,7 @@ function finish(){
       var v=params.get(k);if(v){dados[k]=v.slice(0,250);}
     });
   }
+  enviarPlanilha(dados);
   function failure(){
     sent=false;
     $('send-status').textContent='Não conseguimos concluir o envio. Confira a sua conexão e tente novamente.';
