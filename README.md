@@ -12,7 +12,7 @@ Site estático (HTML, CSS e JS puros).
 ## Publicação na HostGator (automática)
 A cada atualização da branch `main`, o GitHub envia o site por FTPS para a pasta da conta FTP.
 
-**Atenção:** `drrodrigodepaula.com.br` já tem um site WordPress no ar. A conta FTP **não** pode apontar para `public_html` (isso sobrescreveria o site principal). Crie um subdomínio no cPanel (ex.: `grupo.drrodrigodepaula.com.br`) e use a pasta dele como Diretório da conta FTP.
+**Endereço final:** `https://drrodrigodepaula.com.br/landing/`. O domínio já tem o site WordPress na raiz, então a landing fica na pasta `public_html/landing` e **a conta FTP deve ter Diretório = `public_html/landing`** (nunca `public_html`, para não tocar no WordPress). O `.htaccess` desta pasta vale só para `/landing`.
 Para ativar, crie três segredos em **Settings → Secrets and variables → Actions → New repository secret**:
 
 | Nome | Valor |

@@ -1,5 +1,6 @@
 # =====================================================================
-#  Segurança e desempenho — Dr. Rodrigo de Paula (HostGator / Apache)
+#  Segurança e desempenho — landing em drrodrigodepaula.com.br/landing
+#  Vale só para a pasta /landing. Não altera o site WordPress da raiz.
 # =====================================================================
 
 # --- Sempre HTTPS -----------------------------------------------------
@@ -14,12 +15,13 @@
   RewriteRule (^|/)(README\.md|LICENSE.*)$ - [F,L]
 </IfModule>
 
-# --- Não listar pastas -----------------------------------------------
+# --- Página inicial e listagem de pastas ------------------------------
+DirectoryIndex index.html
 Options -Indexes
 
 # --- Cabeçalhos de segurança -----------------------------------------
 <IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -32,7 +34,7 @@ Options -Indexes
 ServerSignature Off
 
 # --- Página de erro ---------------------------------------------------
-ErrorDocument 404 /404.html
+ErrorDocument 404 /landing/404.html
 
 # --- Cache de arquivos estáticos -------------------------------------
 <IfModule mod_expires.c>
