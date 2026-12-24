@@ -16,13 +16,11 @@
   RewriteRule ^integracoes(/|$) - [F,L]
 </IfModule>
 
-# --- Página inicial e listagem de pastas ------------------------------
-DirectoryIndex index.html
-Options -Indexes
+# Listagem de pastas: evitada com index.html vazio em cada subpasta (assets/),
+# para não depender de permissões "Options" no servidor (risco de erro 500).
 
 # --- Cabeçalhos de segurança -----------------------------------------
 <IfModule mod_headers.c>
-  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"

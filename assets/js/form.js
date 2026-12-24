@@ -115,7 +115,12 @@ function finish(){
   loadSprint().then(function(sdk){
     try{
       var result=sdk.recordLeadData(dados);
-      if(result && typeof result.then==='function'){result.then(done,failure);}
+      if(result && typeof result.then==='function'){
+        /* Se o CRM não responder em 15 s, mostra "Tentar novamente" em vez de travar em "Enviando…" */
+        var settled=false, limite=setTimeout(function(){if(!settled){settled=true;failure();}},15000);
+        result.then(function(){if(!settled){settled=true;clearTimeout(limite);done();}},
+                    function(){if(!settled){settled=true;clearTimeout(limite);failure();}});
+      }
       else if(result===false){failure();}
       else{
         /* O SDK pode não retornar confirmação. Este intervalo permite o início do envio,

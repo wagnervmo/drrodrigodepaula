@@ -55,7 +55,7 @@ footer{padding:24px clamp(22px,4vw,56px);font-size:12px;color:#6B707A}
 <label class="f">Cidade<input class="fld" id="cidade" type="text" placeholder="Onde você mora" autocomplete="address-level2" maxlength="60"></label>
 </div>
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Empresa<input type="text" id="empresa" name="empresa" tabindex="-1" autocomplete="off"></label></div>
-<label class="lgpd"><input type="checkbox" id="lgpd"><span>Autorizo o tratamento dos meus dados e das respostas sobre procedimentos pela clínica, inclusive no CRM SprintHub, para atendimento e contato da equipe. Li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+<label class="lgpd"><input type="checkbox" id="lgpd"><span>Autorizo o tratamento dos meus dados e das respostas sobre procedimentos pela clínica, inclusive no CRM SprintHub e em planilha interna de acesso restrito à equipe, para atendimento e contato. Li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
 <label class="lgpd"><input type="checkbox" id="origem"><span>Permito também o registro da origem da campanha para análise interna da clínica (opcional).</span></label>
 <div style="margin-top:44px;display:flex;align-items:center;flex-wrap:wrap;gap:12px">
 <button type="button" class="btn" id="go">Continuar <span aria-hidden="true">→</span></button><span class="err" id="err" hidden></span>
@@ -69,7 +69,7 @@ footer{padding:24px clamp(22px,4vw,56px);font-size:12px;color:#6B707A}
 </section>
 <section id="send" hidden>
 <p class="kick" id="send-status" role="status" aria-live="polite">Enviando…</p>
-<button type="button" class="btn" id="send-retry" hidden>Tentar novamente</button>
+<button type="button" class="btn" id="send-retry" style="margin-top:24px" hidden>Tentar novamente</button>
 </section>
 </main>
 <footer>Seus dados são usados só para o contato da equipe do Dr. Rodrigo de Paula. <a href="privacidade.html">Política de Privacidade</a></footer>
