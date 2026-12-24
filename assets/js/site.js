@@ -66,3 +66,18 @@ mark();
     a.href='formulario.html?'+campaign.toString();
   });
 })();
+
+/* Capa: leve parallax/inclinação com o mouse (só desktop com mouse, sem "reduzir movimento"). */
+(function(){
+  var hero=document.querySelector('.hero');
+  if(!hero||!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine) and (min-width:821px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches){return;}
+  var raf=0,mx=0,my=0;
+  function apply(){raf=0;hero.style.setProperty('--mx',mx.toFixed(3));hero.style.setProperty('--my',my.toFixed(3));}
+  hero.addEventListener('mousemove',function(e){
+    var b=hero.getBoundingClientRect();
+    mx=Math.max(-1,Math.min(1,(e.clientX-b.left)/b.width*2-1));
+    my=Math.max(-1,Math.min(1,(e.clientY-b.top)/b.height*2-1));
+    if(!raf){raf=requestAnimationFrame(apply);}
+  },{passive:true});
+  hero.addEventListener('mouseleave',function(){mx=0;my=0;if(!raf){raf=requestAnimationFrame(apply);}});
+})();
