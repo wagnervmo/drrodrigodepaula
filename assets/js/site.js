@@ -10,7 +10,11 @@ ba.addEventListener('pointermove',function(e){if(!drag)return;if(!dir){var dx=Ma
 ['pointerup','pointercancel'].forEach(function(ev){ba.addEventListener(ev,function(e){if(drag&&!dir)fromX(e.clientX);drag=false;dir=null;});});
 r.addEventListener('input',function(){set(+r.value)});
 var btns=document.querySelectorAll('.ba-btn');
-btns.forEach(function(b){b.addEventListener('click',function(){var c=cases[+b.dataset.caso];ant.src=c[0];dep.src=c[1];ant.alt='Antes — '+c[2];dep.alt='Depois — '+c[2];set(50);btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});});});
+var cap=document.getElementById('ba-cap');
+btns.forEach(function(b){b.addEventListener('click',function(){var c=cases[+b.dataset.caso];ant.src=c[0];dep.src=c[1];ant.alt='Antes — '+c[2];dep.alt='Depois — '+c[2];set(50);btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  /* legenda padronizada: "Caso 0X · detalhe" (visível no celular, onde a lista mostra só o número) */
+  if(cap){var sm=b.querySelector('small');cap.textContent=c[2]+(sm?' · '+sm.textContent:'');}
+});});
 /* ---- perguntas ---- */
 document.querySelectorAll('details.faq').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('details.faq').forEach(function(o){if(o!==d)o.open=false})})});
 /* ---- carrossel do hospital ---- */
@@ -26,6 +30,28 @@ tr.addEventListener('pointerdown',stop,{passive:true});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){go(cur+1)},5500);}
 window.addEventListener('resize',function(){tr.scrollLeft=cur*tr.clientWidth;});
 mark();
+})();
+
+/* CTA fixo no celular: aparece depois da capa e some quando outro botão de
+   inscrição está na tela ou quando a seção final (#grupo) chega. */
+(function(){
+  var bar=document.getElementById('mcta');
+  if(!bar||!('IntersectionObserver' in window)){return;}
+  var link=bar.querySelector('a'), hero=document.querySelector('.hero'), fim=document.getElementById('grupo');
+  var inline=[].slice.call(document.querySelectorAll('[data-cta]'));
+  var st={hero:true,fim:false,inline:{}};
+  function update(){
+    var algumInline=Object.keys(st.inline).some(function(k){return st.inline[k];});
+    var on=!st.hero&&!st.fim&&!algumInline;
+    bar.classList.toggle('on',on);
+    bar.setAttribute('aria-hidden',on?'false':'true');
+    if(on){link.removeAttribute('tabindex');}else{link.setAttribute('tabindex','-1');}
+  }
+  new IntersectionObserver(function(es){es.forEach(function(e){st.hero=e.isIntersecting;});update();}).observe(hero);
+  /* a seção final conta como "chegou" também depois de passar por ela (rodapé) */
+  new IntersectionObserver(function(es){es.forEach(function(e){st.fim=e.isIntersecting||e.boundingClientRect.top<0;});update();}).observe(fim);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){st.inline[inline.indexOf(e.target)]=e.isIntersecting;});update();});
+  inline.forEach(function(el){io.observe(el);});
 })();
 
 /* Preserva a origem da campanha entre as páginas, sem enviar identificadores à Meta. */

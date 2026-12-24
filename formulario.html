@@ -6,11 +6,11 @@
 <title>Entrar no grupo — Dr. Rodrigo de Paula</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=2">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101216;color:#F2EEE7;font-family:'DM Sans',sans-serif}
-a{color:#C9AE80}a:hover{color:#E2CBA1}
+a{color:#C9AE80}
 .wrap{min-height:100vh;background:radial-gradient(ellipse 55% 60% at 80% 20%,#22262E 0%,#14171C 55%,#101216 100%);display:flex;flex-direction:column}
 header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px clamp(22px,4vw,56px)}
 .logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:#F2EEE7;text-decoration:none}
@@ -24,20 +24,27 @@ h1 em{color:#E2CBA1}
 label.f{display:flex;flex-direction:column;font-size:13px;color:#7D828C}
 .fld{width:100%;height:58px;padding:0 4px;background:transparent;border:0;border-bottom:1px solid #3A3F49;color:#F2EEE7;font:20px 'DM Sans',sans-serif}
 .fld:focus{outline:none;border-bottom-color:#C9AE80}
+.fld[aria-invalid="true"]{border-bottom-color:#E2A38F}
+label.f .opc{color:#5E636C}
 .fld::placeholder{color:#6B707A}
 .lgpd{display:flex;gap:12px;align-items:flex-start;margin-top:36px;font-size:14px;line-height:1.55;color:#A9AEB8}
 .lgpd input{accent-color:#C9AE80;width:18px;height:18px;margin:2px 0 0;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:58px;padding:0 34px;background:#C9AE80;color:#101216;text-decoration:none;font:600 13px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;border:0;cursor:pointer}
-.btn:hover{background:#E2CBA1;color:#101216}
-.err{font-size:14px;color:#E2A38F;margin-left:20px}
+.btn:focus-visible,.back:focus-visible{outline:2px solid #E2CBA1;outline-offset:3px}
+.err{flex:1 1 100%;margin:4px 0 0;font-size:14px;line-height:1.5;color:#E2A38F}
 .opts{display:flex;flex-direction:column;gap:12px;margin-top:44px}
 .opt{display:flex;align-items:center;gap:20px;width:100%;padding:20px 24px;border:1px solid #31353E;border-radius:14px;background:transparent;font:18px 'DM Sans',sans-serif;color:#F2EEE7;text-align:left;cursor:pointer}
-.opt:hover,.opt:focus-visible{border-color:#C9AE80;background:#171A20;outline:none}
+.opt:focus-visible{border-color:#C9AE80;background:#171A20;outline:none}
+.opt:active,.opt[aria-pressed="true"]{border-color:#C9AE80;background:#171A20}
+/* hover só em quem tem mouse: no toque o destaque "grudava" na próxima pergunta */
+@media (hover:hover){a:hover{color:#E2CBA1}.btn:hover{background:#E2CBA1;color:#101216}.opt:hover{border-color:#C9AE80;background:#171A20}.back:hover{color:#C9CCD2}}
+h1:focus{outline:none}
 .opt span{width:34px;height:34px;flex:none;border:1px solid #3A3F49;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#C9AE80}
 .back{background:none;border:0;cursor:pointer;margin-top:32px;font:14px 'DM Sans',sans-serif;color:#7D828C;padding:0}
 .lead{margin:28px 0 0;max-width:520px;font-size:18px;line-height:1.7;color:#C9CCD2}
 footer{padding:24px clamp(22px,4vw,56px);font-size:12px;color:#6B707A}
 [hidden]{display:none!important}
+@media (max-width:640px){.grid{gap:22px;margin-top:36px}.opt{padding:18px 20px;font-size:17px}.btn{width:100%}}
 </style>
 </head>
 <body>
@@ -45,27 +52,28 @@ footer{padding:24px clamp(22px,4vw,56px);font-size:12px;color:#6B707A}
 <header><a class="logo" href="index.html">Rodrigo de Paula</a><span id="step" style="font-size:14px;color:#7D828C">01 / 05</span></header>
 <div class="bar" aria-hidden="true"><div id="prog"></div></div>
 <main>
-<section id="s0">
-<p class="kick">Leva menos de 1 minuto</p>
-<h1>Antes de tudo, <em>como podemos te chamar?</em></h1>
+<section id="sq">
+<p class="kick" id="hi">Leva menos de 1 minuto</p>
+<h1 id="qt" tabindex="-1"></h1>
+<div class="opts" id="opts"></div>
+<button type="button" class="back" id="back" hidden>← Voltar</button>
+</section>
+<section id="s0" hidden>
+<p class="kick">Última etapa</p>
+<h1 id="dt" tabindex="-1">Ótimo. <em>Para onde enviamos o acesso ao grupo?</em></h1>
 <div class="grid">
-<label class="f">Nome<input class="fld" id="nome" type="text" placeholder="Seu nome completo" autocomplete="name" maxlength="80" required></label>
-<label class="f">WhatsApp<input class="fld" id="zap" type="tel" inputmode="tel" placeholder="(00) 00000-0000" autocomplete="tel" maxlength="20" required></label>
-<label class="f">E-mail<input class="fld" id="email" type="email" placeholder="voce@email.com" autocomplete="email" maxlength="120" required></label>
-<label class="f">Cidade<input class="fld" id="cidade" type="text" placeholder="Onde você mora" autocomplete="address-level2" maxlength="60"></label>
+<label class="f">Nome<input class="fld" id="nome" type="text" placeholder="Seu nome completo" autocomplete="name" autocapitalize="words" maxlength="80" required></label>
+<label class="f">WhatsApp com DDD<input class="fld" id="zap" type="tel" inputmode="numeric" placeholder="(67) 99999-9999" autocomplete="tel-national" maxlength="20" required></label>
+<label class="f">Cidade<input class="fld" id="cidade" type="text" placeholder="Onde você mora" autocomplete="address-level2" maxlength="60" required></label>
+<label class="f"><span>E-mail <span class="opc">(opcional)</span></span><input class="fld" id="email" type="email" inputmode="email" placeholder="voce@email.com" autocomplete="email" maxlength="120"></label>
 </div>
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Empresa<input type="text" id="empresa" name="empresa" tabindex="-1" autocomplete="off"></label></div>
-<label class="lgpd"><input type="checkbox" id="lgpd"><span>Autorizo o tratamento dos meus dados e das respostas sobre procedimentos pela clínica, inclusive no CRM SprintHub e em planilha interna de acesso restrito à equipe, para atendimento e contato. Li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+<label class="lgpd"><input type="checkbox" id="lgpd" required><span>Autorizo o tratamento dos meus dados e das respostas sobre procedimentos pela clínica, inclusive no CRM SprintHub e em planilha interna de acesso restrito à equipe, para atendimento e contato. Li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
 <label class="lgpd"><input type="checkbox" id="origem"><span>Permito também o registro da origem da campanha para análise interna da clínica (opcional).</span></label>
 <div style="margin-top:44px;display:flex;align-items:center;flex-wrap:wrap;gap:12px">
-<button type="button" class="btn" id="go">Continuar <span aria-hidden="true">→</span></button><span class="err" id="err" hidden></span>
+<button type="button" class="btn" id="go">Enviar e receber o acesso <span aria-hidden="true">→</span></button><p class="err" id="err" role="alert" hidden></p>
 </div>
-</section>
-<section id="sq" hidden>
-<p class="kick" id="hi"></p>
-<h1 id="qt"></h1>
-<div class="opts" id="opts"></div>
-<button type="button" class="back" id="back">← Voltar</button>
+<button type="button" class="back" id="back2">← Voltar</button>
 </section>
 <section id="send" hidden>
 <p class="kick" id="send-status" role="status" aria-live="polite">Enviando…</p>
@@ -74,6 +82,6 @@ footer{padding:24px clamp(22px,4vw,56px);font-size:12px;color:#6B707A}
 </main>
 <footer>Seus dados são usados só para o contato da equipe do Dr. Rodrigo de Paula. <a href="privacidade.html">Política de Privacidade</a></footer>
 </div>
-<script src="assets/js/form.js" defer></script>
+<script src="assets/js/form.js?v=2" defer></script>
 </body>
 </html>

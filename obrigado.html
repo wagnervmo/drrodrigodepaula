@@ -5,39 +5,74 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Obrigado — entre no grupo</title>
+<title>Falta só 1 toque — entre no grupo</title>
 <meta name="description" content="Acesso ao grupo do Dr. Rodrigo de Paula.">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=2">
 <style>
-body{margin:0;background:#14171C}
-a{color:#B39565}a:hover{color:#D2BB92}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 36px;background:#B39565;color:#14171C;text-decoration:none;font-family:'DM Sans',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;border-radius:2px}
-.btn:hover{background:#C6AA7B;color:#14171C}
+*{box-sizing:border-box}
+body{margin:0;background:#101216;color:#F2EEE7;font-family:'DM Sans',sans-serif}
+a{color:#C9AE80}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:60px;padding:0 36px;background:#C9AE80;color:#101216;text-decoration:none;font:600 13px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;border:0;cursor:pointer}
+.btn:focus-visible{outline:2px solid #E2CBA1;outline-offset:3px}
+@media (hover:hover){a:hover{color:#E2CBA1}.btn:hover{background:#E2CBA1;color:#101216}}
+.wrap{min-height:100vh;min-height:100svh;background:radial-gradient(ellipse 55% 60% at 80% 20%,#22262E 0%,#14171C 55%,#101216 100%);display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px clamp(22px,4vw,56px)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:#F2EEE7;text-decoration:none}
+.bar{height:2px;background:#C9AE80;margin:0 clamp(22px,4vw,56px)}
+main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(22px,4vw,56px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:56px}
+.txt{flex:1 1 560px;min-width:0;padding:clamp(56px,10vh,110px) 0 clamp(56px,10vh,110px)}
+.ava{display:none}
+.kick{margin:0;font-size:14px;color:#C9AE80}
+h1{margin:16px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(44px,5.4vw,78px);line-height:1;letter-spacing:-.015em}
+h1 em{color:#E2CBA1;font-weight:400}
+.steps{list-style:none;margin:36px 0 0;padding:0;max-width:520px;counter-reset:p}
+.steps li{display:flex;align-items:baseline;gap:18px;padding:14px 0;border-top:1px solid #2A2E36;font-size:17px;line-height:1.45;color:#C9CCD2}
+.steps li:last-child{border-bottom:1px solid #2A2E36}
+.steps li::before{counter-increment:p;content:counter(p);flex:none;width:22px;font:400 26px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:#E2CBA1}
+.steps b{font-weight:500;color:#F2EEE7}
+.act{margin-top:36px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;max-width:520px}
+.calm{margin:0;font-size:15px;line-height:1.55;color:#C9CCD2}
+.note{margin:28px 0 0;max-width:520px;font-size:13px;line-height:1.6;color:#7D828C}
+.pic{flex:0 1 420px;min-width:0;position:relative;display:flex;justify-content:center;align-self:stretch;min-height:560px}
+.pic::before{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(380px,90%);height:80%;background:#2A2F38;border-radius:200px 200px 0 0}
+.pic img{position:relative;align-self:flex-end;width:min(380px,92%);height:auto;display:block}
+@media (max-width:820px){
+ header{padding:22px 22px}
+ main{display:block}
+ .txt{padding:28px 0 40px}
+ .ava{display:block;width:64px;height:64px;margin:0 0 18px;border-radius:50%;object-fit:cover;object-position:top;background:#2A2F38}
+ h1{font-size:clamp(40px,11vw,52px);margin-top:12px}
+ .steps{margin-top:24px}
+ .steps li{padding:11px 0;font-size:16px}
+ .act{margin-top:24px;align-items:stretch}
+ .btn{width:100%;min-height:58px;padding:0 20px;letter-spacing:.1em}
+ .pic{display:none}
+}
 </style>
 </head>
 <body>
-<div style="font-family:'DM Sans',sans-serif;color:#F2EEE7;background:#14171C;min-height:860px;display:flex;flex-direction:column">
-<header style="border-bottom:1px solid #262A32">
-<div style="max-width:1240px;margin:0 auto;padding:0 40px;min-height:84px;display:flex;align-items:center;box-sizing:border-box">
-<a href="index.html" style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;color:#F2EEE7;text-decoration:none">Rodrigo de Paula</a>
-</div>
-</header>
-<main style="flex:1;max-width:1240px;width:100%;margin:0 auto;padding:0 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:flex-end;gap:56px">
-<div style="flex:1 1 560px;min-width:0;padding:100px 0 110px">
-<p style="margin:0 0 28px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:#B39565">Última etapa · falta só um clique</p>
-<h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(44px,5.4vw,78px);line-height:1">Formulário enviado.<br><em style="color:#D2BB92">Agora entre no grupo.</em></h1>
-<p style="margin:32px 0 0;max-width:520px;font-size:18px;line-height:1.7;color:#C9CCD2">É lá que a equipe do Dr. Rodrigo divulga primeiro as datas da próxima agenda de cirurgias e as condições exclusivas para quem está no grupo.</p>
-<div style="margin-top:44px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+<div class="wrap">
+<header><a class="logo" href="index.html">Rodrigo de Paula</a><span style="font-size:14px;color:#7D828C">Inscrição recebida</span></header>
+<div class="bar" aria-hidden="true"></div>
+<main>
+<div class="txt">
+<img class="ava" src="assets/dr-retrato.webp" alt="" width="64" height="64">
+<p class="kick">Última etapa</p>
+<h1 id="titulo">Falta só <em>1 toque.</em></h1>
+<ol class="steps">
+<li><span>Use o botão abaixo</span></li>
+<li><span>No WhatsApp, toque em <b>“Entrar no grupo”</b></span></li>
+<li><span>Fixe o grupo para não perder as datas</span></li>
+</ol>
+<div class="act">
 <a href="https://chat.whatsapp.com/Dxu2HMSJ5SCEh6uWF61UVt?s=cl&amp;p=i&amp;iam=2" class="btn">Entrar no grupo do WhatsApp <span aria-hidden="true">→</span></a>
-<span style="font-size:14px;color:#8C919B">Grupo de avisos: a visibilidade do seu número depende das configurações do WhatsApp e do grupo.</span>
+<p class="calm">Não abriu? Fique tranquilo(a): nossa equipe vai te chamar no WhatsApp.</p>
 </div>
+<p class="note">Grupo de avisos: é lá que saem primeiro as datas da próxima agenda. A visibilidade do seu número depende das configurações do WhatsApp e do grupo.</p>
 </div>
-<div style="flex:0 1 420px;min-width:0;position:relative;display:flex;justify-content:center;align-self:stretch;min-height:560px">
-<div aria-hidden="true" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(380px,90%);height:80%;background:#2A2F38;border-radius:200px 200px 0 0"></div>
-<img src="assets/dr-retrato.webp" alt="Dr. Rodrigo de Paula" style="position:relative;align-self:flex-end;width:min(380px,92%);height:auto;display:block">
-</div>
+<div class="pic"><img src="assets/dr-retrato.webp" alt="Dr. Rodrigo de Paula"></div>
 </main>
 </div>
-
+<script src="assets/js/obrigado.js" defer></script>
 </body>
 </html>

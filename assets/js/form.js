@@ -10,31 +10,84 @@ var Q=[
  {id:'cf_prazo_cirurgia',t:'Quando você pretende fazer a cirurgia?',o:['Nos próximos 3 meses','Em 3 a 6 meses','Este ano ou no próximo','Só estou pesquisando']},
  {id:'cf_deslocamento',t:'Você consegue vir até o HP+ para a consulta e a cirurgia?',o:['Moro perto','Consigo viajar','Seria difícil']}
 ];
-var sent=false, step=0, ans={}, total=Q.length+1, $=function(i){return document.getElementById(i)};
-function first(){return ($('nome').value.trim().split(' ')[0]||'')}
-function render(){
-  $('step').textContent=step>Q.length?'Concluído':('0'+(step+1)+' / 0'+total);
-  $('prog').style.width=Math.min(100,step/total*100)+'%';
-  $('s0').hidden=step!==0; $('sq').hidden=!(step>=1&&step<=Q.length); $('send').hidden=step<=Q.length;
-  if(step>=1&&step<=Q.length){
-    var q=Q[step-1]; $('hi').textContent=first()?first()+',':''; $('qt').textContent=q.t;
+/* Ordem: as 4 perguntas de clique primeiro (passos 0–3), dados pessoais por último (passo 4). */
+var KICK=['Leva menos de 1 minuto','Anotado.','Perfeito.','Última pergunta.'];
+var sent=false, step=0, ans={}, DADOS=Q.length, total=Q.length+1, $=function(i){return document.getElementById(i)};
+function render(foco){
+  var enviando=step>DADOS;
+  $('step').textContent=enviando?'Concluído':('0'+(step+1)+' / 0'+total);
+  $('prog').style.width=(enviando||step>=total-1?100:(step+1)/(total+1)*100)+'%';
+  $('sq').hidden=step>=DADOS; $('s0').hidden=step!==DADOS; $('send').hidden=!enviando;
+  if(step<DADOS){
+    var q=Q[step]; $('hi').textContent=KICK[step]||''; $('qt').textContent=q.t;
+    $('back').hidden=step===0;
     var box=$('opts'); box.innerHTML='';
     q.o.forEach(function(label,i){var b=document.createElement('button');b.type='button';b.className='opt';
+      if(ans[q.id]===label){b.setAttribute('aria-pressed','true');}
       var k=document.createElement('span');k.textContent='ABCDE'[i];b.appendChild(k);b.appendChild(document.createTextNode(label));
-      b.onclick=function(){ans[q.id]=label;step++;if(step>Q.length)finish();else render();};box.appendChild(b);});
-    box.firstChild.focus({preventScroll:true});
+      b.onclick=function(){ans[q.id]=label;b.blur();step++;render(true);};box.appendChild(b);});
   }
   window.scrollTo(0,0);
+  /* foco no título da etapa (leitores de tela), sem destacar nenhuma opção */
+  var t=step<DADOS?$('qt'):(step===DADOS?$('dt'):null);
+  if(foco&&t){t.focus({preventScroll:true});}
+}
+/* WhatsApp: máscara (67) 99999-9999 / (67) 3333-4444 */
+function zapDigits(v){
+  var d=String(v).replace(/\D/g,'');
+  if(d.length>11&&d.slice(0,2)==='55'){d=d.slice(2);} /* colado com +55 */
+  if(d.length>11&&d.charAt(0)==='0'){d=d.replace(/^0+/,'');} /* 0 de operadora */
+  return d.slice(0,11);
+}
+function zapFormat(d){
+  if(!d){return '';}
+  if(d.length<=2){return '('+d;}
+  var ddd='('+d.slice(0,2)+') ', r=d.slice(2);
+  if(d.length<=6){return ddd+r;}
+  if(d.length<=10){return ddd+r.slice(0,4)+'-'+r.slice(4);}
+  return ddd+r.slice(0,5)+'-'+r.slice(5);
+}
+(function(){
+  var z=$('zap');
+  z.addEventListener('input',function(){
+    var pos=z.selectionStart||0, antes=z.value.slice(0,pos).replace(/\D/g,'').length;
+    var colado=z.value.replace(/\D/g,'').length>11; /* +55 removido: caret vai para o fim */
+    var f=zapFormat(zapDigits(z.value));
+    z.value=f;
+    if(document.activeElement===z&&!colado){
+      var i=0,c=0; while(i<f.length&&c<antes){if(/\d/.test(f.charAt(i))){c++;}i++;}
+      try{z.setSelectionRange(i,i);}catch(e){}
+    }
+    if(z.getAttribute('aria-invalid')==='true'){validar(true);}
+  });
+  ['nome','cidade','email'].forEach(function(id){$(id).addEventListener('input',function(){if($(id).getAttribute('aria-invalid')==='true'){validar(true);}});});
+  $('lgpd').addEventListener('change',function(){if(!$('err').hidden){validar(true);}});
+})();
+function zapOk(d){return /^[1-9]{2}\d{8,9}$/.test(d)&&(d.length===10||d.charAt(2)==='9');}
+/* Valida a etapa de dados. silencioso=true só atualiza o estado enquanto a pessoa corrige. */
+function validar(silencioso){
+  var erros=[], campos=[];
+  function marca(id,ok,msg){$(id).setAttribute('aria-invalid',ok?'false':'true');if(!ok){erros.push(msg);campos.push($(id));}}
+  marca('nome',$('nome').value.trim().length>=2,'Preencha o seu nome.');
+  marca('zap',zapOk(zapDigits($('zap').value)),'Confira o seu WhatsApp com DDD, por exemplo (67) 99999-9999.');
+  marca('cidade',$('cidade').value.trim().length>=2,'Informe a sua cidade.');
+  var em=$('email').value.trim();
+  marca('email',!em||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em),'Confira o seu e-mail, ou deixe em branco.');
+  if(!$('lgpd').checked){erros.push('Marque o aceite da Política de Privacidade para continuar.');campos.push($('lgpd'));}
+  var e=$('err');
+  if(erros.length){
+    e.textContent=erros[0]; e.hidden=false;
+    if(!silencioso){campos[0].focus();}
+    return false;
+  }
+  e.hidden=true; return true;
 }
 $('go').onclick=function(){
-  var e=$('err');
-  if(!$('nome').value.trim()||!$('zap').value.trim()){e.textContent='Preencha seu nome e WhatsApp para continuar.';e.hidden=false;return;}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim())){e.textContent='Confira o seu e-mail.';e.hidden=false;return;}
-  if($('zap').value.replace(/\D/g,'').length<10){e.textContent='Confira o seu WhatsApp com DDD.';e.hidden=false;return;}
-  if(!$('lgpd').checked){e.textContent='Marque o aceite para continuar.';e.hidden=false;return;}
-  e.hidden=true;step=1;render();
+  if(!validar(false)){return;}
+  step=DADOS+1; finish();
 };
-$('back').onclick=function(){step=Math.max(0,step-1);render();};
+$('back').onclick=function(){step=Math.max(0,step-1);render(true);};
+$('back2').onclick=function(){step=DADOS-1;render(true);};
 /* Carrega o SDK somente depois do consentimento e do preenchimento. */
 var sprintLoading=null;
 function loadSprint(){
@@ -64,7 +117,7 @@ function enviarPlanilha(dados){
   planilhaSent=true;
   var linha={
     nome:$('nome').value.trim(),
-    email:dados.email,
+    email:dados.email||'',
     whatsapp:dados.mobile,
     cidade:dados.city,
     pagina:location.origin+location.pathname,
@@ -80,23 +133,25 @@ function enviarPlanilha(dados){
   }catch(e){planilhaSent=false;}
 }
 function finish(){
-  render();
+  step=DADOS+1; render();
   if($('empresa').value){location.href='obrigado.html';return;} /* armadilha para robôs */
   if(sent){return;}
-  if(!$('lgpd').checked){step=0;render();return;}
+  if(!$('lgpd').checked||!Q.every(function(q){return ans[q.id];})){step=$('lgpd').checked?0:DADOS;render();return;}
   sent=true;
   $('send-status').textContent='Enviando…';
   $('send-retry').hidden=true;
-  var partes=$('nome').value.trim().split(/\s+/);
-  var zap=$('zap').value.replace(/\D/g,'');
+  var partes=$('nome').value.trim().split(/\s+/).map(function(w){return w?w.charAt(0).toUpperCase()+w.slice(1):w;});
+  var zap=zapDigits($('zap').value);
   if(zap.length<=11){zap='55'+zap;}
   var dados={
     firstname:partes[0]||'',
     lastname:partes.slice(1).join(' '),
-    email:$('email').value.trim().toLowerCase(),
     mobile:zap,
     city:$('cidade').value.trim()
   };
+  /* e-mail agora é opcional: só vai ao CRM se foi preenchido (não sobrescreve com vazio) */
+  var email=$('email').value.trim().toLowerCase();
+  if(email){dados.email=email;}
   Q.forEach(function(q){if(ans[q.id]){dados[q.id]=ans[q.id];}});
   /* Somente origem interna da campanha; sem identificadores publicitários individuais. */
   if($('origem').checked){
@@ -111,7 +166,11 @@ function finish(){
     $('send-status').textContent='Não conseguimos concluir o envio. Confira a sua conexão e tente novamente.';
     $('send-retry').hidden=false;
   }
-  function done(){location.href='obrigado.html';}
+  function done(){
+    /* primeiro nome para a saudação do obrigado — fica no navegador, fora da URL */
+    try{sessionStorage.setItem('drp_nome',partes[0]||'');}catch(e){}
+    location.href='obrigado.html';
+  }
   loadSprint().then(function(sdk){
     try{
       var result=sdk.recordLeadData(dados);

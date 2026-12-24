@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dr. Rodrigo de Paula — Deep Plane Facelift e cirurgia da face</title>
 <link rel="canonical" href="https://drrodrigodepaula.com.br/landing/">
 <meta property="og:type" content="website">
@@ -13,13 +13,13 @@
 <meta property="og:description" content="Cirurgias da face realizadas no HP+, o hospital do próprio Dr. Rodrigo. Entre no grupo e receba as datas da próxima agenda.">
 <meta property="og:image" content="https://drrodrigodepaula.com.br/landing/assets/og.jpg">
 <meta name="description" content="Deep Plane Facelift e cirurgias da face com o Dr. Rodrigo de Paula, no HP+ Hospital Pensado em Você.">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=2">
 <style>
 body{margin:0;background:#101216}
-a{color:#C9AE80}a:hover{color:#E2CBA1}
+a{color:#C9AE80}
+@media (hover:hover){a:hover{color:#E2CBA1}.btn:hover{background:#E2CBA1;color:#101216}.hp-arrow:hover{border-color:#C9AE80;color:#E2CBA1}}
 .sf{font-family:'Cormorant Garamond',serif;letter-spacing:-.015em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;padding:0 30px;background:#C9AE80;color:#101216;text-decoration:none;font:600 13px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;box-sizing:border-box;border:0;cursor:pointer}
-.btn:hover{background:#E2CBA1;color:#101216}
 .pill{display:flex;align-items:center;gap:12px;padding:15px 18px;border:1px solid #31353E;border-radius:999px;font-size:15px;color:#E9E4DB;cursor:pointer}
 .pill input{accent-color:#C9AE80;width:18px;height:18px;margin:0}
 .fld{width:100%;box-sizing:border-box;height:54px;padding:0 4px;background:transparent;border:0;border-bottom:1px solid #3A3F49;color:#F2EEE7;font:17px 'DM Sans',sans-serif}
@@ -38,7 +38,11 @@ html{scroll-behavior:smooth}
 .hero-tag{display:inline-flex;align-items:center;gap:12px;margin:0 0 clamp(16px,3vh,30px);padding:10px 18px 10px 14px;border:1px solid rgba(226,203,161,.45);border-radius:999px;background:rgba(16,18,22,.6);font-size:14px;line-height:1.4;color:#F2EEE7}
 .hero h1{margin:0;font-size:clamp(44px,min(6vw,9.6vh),88px);line-height:.96;font-weight:300}
 .hero-lead{margin:clamp(14px,2.6vh,28px) 0 0;max-width:440px;font-size:17px;line-height:1.6;color:#C9CCD2}
-.hero-cta{margin-top:clamp(18px,3.4vh,36px)}
+.hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px;margin-top:clamp(18px,3.4vh,36px)}
+.hero-proof{display:flex;gap:24px;margin:0;padding:0;list-style:none}
+.hero-proof li{display:flex;flex-direction:column;gap:5px;padding-left:20px;border-left:1px solid #3A3F49}
+.hero-proof .n{font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1;color:#F2EEE7}
+.hero-proof .l{font-size:12.5px;line-height:1.35;color:#A9AEB8}
 @media (max-width:820px){
  .hero{min-height:560px}
  .hero-img{right:50%;transform:translateX(62%);height:80%}
@@ -47,7 +51,13 @@ html{scroll-behavior:smooth}
  .hero-tag{font-size:12.5px;padding:8px 14px 8px 12px}
  .hero h1{font-size:clamp(38px,11.5vw,54px)}
  .hero-lead{font-size:15px;max-width:none}
+ .hero-act{gap:16px;margin-top:22px}
  .hero-cta{width:100%}
+ .hero-proof{width:100%;gap:0}
+ .hero-proof li{flex:1 1 50%;gap:4px;padding:2px 0 2px 16px}
+ .hero-proof li:first-child{padding-left:0;border-left:0}
+ .hero-proof .n{font-size:25px}
+ .hero-proof .l{font-size:12px}
 }
 /* ===== antes e depois ===== */
 .ba-grid{display:grid;grid-template-columns:auto minmax(280px,1fr);gap:clamp(32px,5vw,72px);align-items:stretch}
@@ -64,13 +74,18 @@ html{scroll-behavior:smooth}
 .ba-btn b{display:block;font:300 32px/1 'Cormorant Garamond',serif}
 .ba-btn small{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:#A9AEB8}
 .ba-note{margin-top:auto!important}
+.ba-cap{display:none;margin:0;font-size:13px;letter-spacing:.04em;color:#A9AEB8}
+.ba-cap b{font-weight:500;color:#F2EEE7}
+.cta-inline{align-self:flex-start}
 @media (max-width:820px){
  .ba-grid{grid-template-columns:1fr;gap:18px}
  .ba-side{display:contents}
  .ba-head{order:-3}
  .ba-list{order:-2;flex-direction:row;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:6px}
  .ba{order:-1;height:auto;width:100%}
- .ba-note{order:0}
+ .ba-cap{display:block;order:0;margin-top:-4px}
+ .ba-cta{order:1;width:100%;margin-top:6px}
+ .ba-note{order:2}
  .ba-btn{flex:0 0 auto;gap:10px;padding:6px 14px 6px 6px;border:1px solid #2A2E36;border-radius:999px}
  .ba-btn img{width:34px;height:34px;border-radius:50%}
  .ba-btn b{font-size:20px}.ba-btn small{display:none}
@@ -88,7 +103,6 @@ html{scroll-behavior:smooth}
 .hp-over>*{pointer-events:auto}
 .hp-ctrl{display:flex;align-items:center;gap:14px;margin-top:clamp(20px,4vh,40px)}
 .hp-arrow{width:52px;height:52px;border-radius:50%;border:1px solid rgba(242,238,231,.35);background:rgba(12,14,17,.4);color:#F2EEE7;font-size:20px;cursor:pointer}
-.hp-arrow:hover{border-color:#C9AE80;color:#E2CBA1}
 .hp-dots{display:flex;gap:8px;margin-left:10px}
 .hp-dots button{width:28px;height:3px;padding:0;border:0;background:rgba(242,238,231,.3);cursor:pointer}
 .hp-dots button[aria-current="true"]{background:#E2CBA1}
@@ -96,7 +110,67 @@ html{scroll-behavior:smooth}
  .hp-fg{left:50%;right:auto;top:64px;transform:translateX(-50%);height:calc(100% - 400px);max-width:calc(100% - 44px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
  .hp-cap{left:22px;right:auto;top:20px;bottom:auto;padding:6px 12px;border-radius:999px;background:rgba(12,14,17,.6)}
  .hp-over{width:100%;top:auto;padding:40px 22px 26px;background:linear-gradient(0deg,rgba(12,14,17,.96) 70%,rgba(12,14,17,0) 100%)}
- .hp-over p{display:none}
+ .hp{height:calc(100svh + 76px);max-height:none}
+ .hp-fg{top:60px;height:calc(100% - 546px)}
+ .hp-over{padding-bottom:calc(26px + 76px)}
+ .hp-over p{margin-top:12px!important;font-size:15px!important;line-height:1.6!important}
+ .hp-ctrl{margin-top:20px}
+ .hp-arrow{width:46px;height:46px}
+}
+/* ===== viagem ===== */
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:baseline;gap:28px;padding:22px 0;border-top:1px solid #2A2E36}
+.steps li:last-child{border-bottom:1px solid #2A2E36}
+.steps .k{font-size:13px;color:#7D828C;min-width:28px}
+.steps .w{font-family:'Cormorant Garamond',serif;letter-spacing:-.015em;font-size:clamp(40px,4.6vw,68px);line-height:1;font-weight:300}
+.steps .d{margin-left:auto;font-size:14px;line-height:1.5;color:#A9AEB8;max-width:220px;text-align:right}
+@media (max-width:820px){
+ .steps li{flex-wrap:wrap;gap:6px 18px;padding:20px 0}
+ .steps .k{min-width:22px}
+ .steps .d{flex:1 0 100%;box-sizing:border-box;margin:0;padding-left:40px;max-width:none;text-align:left;font-size:15px}
+}
+/* ===== CTA fixo no celular ===== */
+.mcta{display:none}
+@media (max-width:820px){
+ .mcta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(16,18,22,.97) 62%,rgba(16,18,22,0));transform:translateY(110%);visibility:hidden;transition:transform .32s ease,visibility 0s linear .32s}
+ .mcta.on{transform:none;visibility:visible;transition:transform .32s ease,visibility 0s}
+ .btn{padding:0 18px;gap:10px;letter-spacing:.09em}
+ .mcta .btn{width:100%;min-height:54px}
+ .site-foot{padding-bottom:calc(56px + env(safe-area-inset-bottom))!important}
+ .faq-cta{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.mcta,.mcta.on{transition:none}}
+@media (max-width:820px) and (max-height:760px){.hero-img{height:70%}.hero h1{font-size:36px}.hero-lead{font-size:14px}.hero-tag{margin-bottom:12px}.hero-act{margin-top:14px}}
+/* ===== HERO FORTE ===== */
+.hero h1{font-weight:400;line-height:.98;letter-spacing:-.02em;color:#F7F3EC}
+.hero h1 em{font-weight:500}
+.hero-img{filter:brightness(1.14) contrast(1.06) saturate(1.04)}
+.hero-tag{font-size:15px;font-weight:500}
+.hero-lead{font-size:19px;color:#DADCE0;max-width:480px}
+.hero-cta{min-height:60px;font-size:14px}
+@media (min-width:821px){
+ .hero h1{font-size:clamp(52px,min(6.6vw,10.4vh),100px)}
+ .hero-img{height:96%;right:7%}
+}
+@media (max-width:820px){
+ .hero{height:auto;min-height:100svh;max-height:none}
+ .hero-img{top:72px;bottom:auto;right:auto;left:50%;transform:translateX(-38%);height:auto;width:min(84vw,360px)}
+ .hero-shade{background:linear-gradient(0deg,#101216 0%,#101216 46%,rgba(16,18,22,.55) 62%,rgba(16,18,22,0) 74%)}
+ .hero-content{margin-top:0;padding:clamp(250px,40svh,330px) 20px 22px}
+ .hero-tag{font-size:13px;line-height:1.35;padding:8px 14px 8px 12px;margin-bottom:14px}
+ .hero h1{font-size:clamp(42px,12.4vw,56px)}
+ .hero-lead{font-size:16px;line-height:1.5;margin-top:12px}
+ .hero-act{margin-top:18px;gap:14px}
+ .hero-cta{min-height:58px;padding:0 16px;gap:10px;font-size:15px;letter-spacing:.01em;text-transform:none}
+ .hero-proof .n{font-size:26px}
+ .hero-proof .l{font-size:12.5px;color:#B9BDC4}
+}
+@media (max-width:820px) and (max-height:760px){
+ .hero-img{width:min(74vw,300px);transform:translateX(-36%)}
+ .hero-content{padding-top:236px}
+ .hero h1{font-size:42px}
+ .hero-lead{font-size:15px}
+ .hero-tag{font-size:12.5px;margin-bottom:12px}
 }
 </style>
 </head>
@@ -112,21 +186,23 @@ html{scroll-behavior:smooth}
 <a href="#hospital" style="color:#C9CCD2;text-decoration:none">Hospital HP+</a>
 <a href="#doutor" style="color:#C9CCD2;text-decoration:none">O doutor</a>
 </nav>
-<a href="formulario.html" class="btn hide-m" style="min-height:46px;padding:0 22px;font-size:12px">Entrar no grupo</a>
+<a href="formulario.html" class="btn hide-m" style="min-height:46px;padding:0 22px;font-size:12px">Receber as datas</a>
 </header>
 <div aria-hidden="true" class="sf hide-m" style="position:absolute;left:-1%;top:16vh;z-index:0;font-size:clamp(160px,min(19vw,30vh),290px);line-height:.82;font-weight:300;color:#232730;white-space:nowrap">Deep<br><em style="padding-left:2.2em">Plane</em></div>
 <img class="hero-img" src="assets/dr-empe.webp" alt="Dr. Rodrigo de Paula">
 <div class="hero-shade" aria-hidden="true"></div>
 <div class="hero-content">
-<div style="max-width:620px">
+<div style="max-width:700px">
 <p class="hero-tag"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#E2CBA1;box-shadow:0 0 0 4px rgba(226,203,161,.2);flex:none"></span>Últimas vagas da agenda: condição exclusiva para quem quer rejuvenescer até 20 anos.</p>
 <h1 class="sf">Rejuvenescer<br>sem deixar de<br><em style="color:#E2CBA1;font-weight:400">ser você.</em></h1>
-<p class="hero-lead">Deep Plane Facelift e cirurgias da face, realizados no HP+, o hospital do próprio Dr. Rodrigo.</p>
-<a href="formulario.html" class="btn hero-cta">Quero entrar no grupo <span aria-hidden="true">→</span></a>
+<p class="hero-lead">Deep Plane Facelift no HP+, o hospital do próprio Dr. Rodrigo, em Campo&nbsp;Grande&nbsp;(MS).</p>
+<div class="hero-act">
+<a href="formulario.html" class="btn hero-cta" id="hero-cta">Quero receber as datas da agenda <span aria-hidden="true">→</span></a>
+<ul class="hero-proof">
+<li><span class="n">20 anos</span><span class="l">em cirurgia da face</span></li>
+<li><span class="n">169 mil</span><span class="l">acompanham o trabalho</span></li>
+</ul>
 </div>
-<div class="hide-m" style="display:flex;flex-direction:column;gap:22px;text-align:right;padding-bottom:8px;text-shadow:0 2px 20px #101216">
-<div><div class="sf" style="font-size:44px;line-height:1">20 anos</div><div style="font-size:13px;color:#A9AEB8;margin-top:4px">em cirurgia da face</div></div>
-<div><div class="sf" style="font-size:44px;line-height:1">169 mil</div><div style="font-size:13px;color:#A9AEB8;margin-top:4px">acompanham o trabalho</div></div>
 </div>
 </div>
 </section>
@@ -149,10 +225,12 @@ html{scroll-behavior:smooth}
 <p style="margin:20px 0 0;max-width:420px;font-size:16px;line-height:1.7;color:#A9AEB8">Arraste para comparar. O objetivo nunca é um rosto novo: é o mesmo rosto, renovado.</p>
 </div>
 <div class="ba-list">
-<button type="button" class="ba-btn" data-caso="0" aria-pressed="true"><img src="assets/caso1-depois.webp" alt=""><span><b>Caso 01</b><small>Paciente de 70 anos</small></span></button>
+<button type="button" class="ba-btn" data-caso="0" aria-pressed="true"><img src="assets/caso1-depois.webp" alt=""><span><b>Caso 01</b><small>70 anos</small></span></button>
 <button type="button" class="ba-btn" data-caso="1" aria-pressed="false"><img src="assets/caso2-depois.webp" alt=""><span><b>Caso 02</b><small>Deep Plane Facelift</small></span></button>
 <button type="button" class="ba-btn" data-caso="2" aria-pressed="false"><img src="assets/caso3-depois.webp" alt=""><span><b>Caso 03</b><small>Face e pescoço</small></span></button>
 </div>
+<p class="ba-cap" id="ba-cap" aria-live="polite">Caso 01 · 70 anos</p>
+<a href="formulario.html" class="btn ba-cta cta-inline" data-cta>Quero receber as datas da agenda <span aria-hidden="true">→</span></a>
 <p class="ba-note" style="margin:0;font-size:12px;line-height:1.6;color:#7D828C">Imagens publicadas com autorização por escrito das pacientes, sem retoque. Resultados variam de pessoa para pessoa.</p>
 </div>
 </div>
@@ -171,30 +249,30 @@ html{scroll-behavior:smooth}
 <!-- HOSPITAL HP+: carrossel em tela cheia -->
 <section id="hospital" class="hp" aria-roledescription="carrossel" aria-label="Fotos do HP+">
 <div class="hp-track" id="hp-track">
-<figure class="hp-slide" aria-roledescription="slide" aria-label="1 de 5: Fachada">
-<img class="hp-bg" src="assets/hp-fachada.webp" alt="Fachada do HP+" loading="lazy">
-<img class="hp-fg" src="assets/hp-fachada.webp" alt="" aria-hidden="true" loading="lazy">
-<figcaption class="hp-cap">01 / 05 · <span>Fachada</span> · Vila Rosa Pires</figcaption>
+<figure class="hp-slide" aria-roledescription="slide" aria-label="1 de 5: Centro cirúrgico">
+<img class="hp-bg" src="assets/hp-centro.webp" alt="Centro cirúrgico do HP+">
+<img class="hp-fg" src="assets/hp-centro.webp" alt="" aria-hidden="true">
+<figcaption class="hp-cap">01 / 05 · <span>Centro cirúrgico</span> · equipe completa</figcaption>
 </figure>
-<figure class="hp-slide" aria-roledescription="slide" aria-label="2 de 5: Recepção">
-<img class="hp-bg" src="assets/hp-recepcao.webp" alt="Recepção do HP+" loading="lazy">
-<img class="hp-fg" src="assets/hp-recepcao.webp" alt="" aria-hidden="true" loading="lazy">
-<figcaption class="hp-cap">02 / 05 · <span>Recepção</span></figcaption>
-</figure>
-<figure class="hp-slide" aria-roledescription="slide" aria-label="3 de 5: Sala de espera">
-<img class="hp-bg" src="assets/hp-espera.webp" alt="Sala de espera do HP+" loading="lazy">
-<img class="hp-fg" src="assets/hp-espera.webp" alt="" aria-hidden="true" loading="lazy">
-<figcaption class="hp-cap">03 / 05 · <span>Sala de espera</span> · pensada para tranquilizar</figcaption>
-</figure>
-<figure class="hp-slide" aria-roledescription="slide" aria-label="4 de 5: Consultório">
+<figure class="hp-slide" aria-roledescription="slide" aria-label="2 de 5: Consultório">
 <img class="hp-bg" src="assets/hp-consultorio.webp" alt="Consultório do HP+" loading="lazy">
 <img class="hp-fg" src="assets/hp-consultorio.webp" alt="" aria-hidden="true" loading="lazy">
-<figcaption class="hp-cap">04 / 05 · <span>Consultório</span> · onde acontece a sua avaliação</figcaption>
+<figcaption class="hp-cap">02 / 05 · <span>Consultório</span> · onde acontece a sua avaliação</figcaption>
 </figure>
-<figure class="hp-slide" aria-roledescription="slide" aria-label="5 de 5: Centro cirúrgico">
-<img class="hp-bg" src="assets/hp-centro.webp" alt="Centro cirúrgico do HP+" loading="lazy">
-<img class="hp-fg" src="assets/hp-centro.webp" alt="" aria-hidden="true" loading="lazy">
-<figcaption class="hp-cap">05 / 05 · <span>Centro cirúrgico</span> · equipe completa</figcaption>
+<figure class="hp-slide" aria-roledescription="slide" aria-label="3 de 5: Recepção">
+<img class="hp-bg" src="assets/hp-recepcao.webp" alt="Recepção do HP+" loading="lazy">
+<img class="hp-fg" src="assets/hp-recepcao.webp" alt="" aria-hidden="true" loading="lazy">
+<figcaption class="hp-cap">03 / 05 · <span>Recepção</span></figcaption>
+</figure>
+<figure class="hp-slide" aria-roledescription="slide" aria-label="4 de 5: Sala de espera">
+<img class="hp-bg" src="assets/hp-espera.webp" alt="Sala de espera do HP+" loading="lazy">
+<img class="hp-fg" src="assets/hp-espera.webp" alt="" aria-hidden="true" loading="lazy">
+<figcaption class="hp-cap">04 / 05 · <span>Sala de espera</span> · pensada para tranquilizar</figcaption>
+</figure>
+<figure class="hp-slide" aria-roledescription="slide" aria-label="5 de 5: Fachada">
+<img class="hp-bg" src="assets/hp-fachada.webp" alt="Fachada do HP+, em Campo Grande (MS)" loading="lazy">
+<img class="hp-fg" src="assets/hp-fachada.webp" alt="" aria-hidden="true" loading="lazy">
+<figcaption class="hp-cap">05 / 05 · <span>Fachada</span> · Vila Rosa Pires, Campo Grande (MS)</figcaption>
 </figure>
 </div>
 <div class="hp-over">
@@ -220,13 +298,13 @@ html{scroll-behavior:smooth}
 <div class="rv" style="flex:1 1 360px;min-width:0">
 <p style="margin:0;font-size:14px;color:#C9AE80">Mora em outra cidade?</p>
 <h2 class="sf" style="margin:18px 0 0;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:300">Você só precisa chegar.</h2>
-<p style="margin:26px 0 0;max-width:400px;font-size:17px;line-height:1.7;color:#A9AEB8">O HP+ tem assistência de viagem e hotelaria para quem vem de fora. A equipe organiza datas, hospedagem e acompanhamento com você.</p>
+<p style="margin:26px 0 0;max-width:420px;font-size:17px;line-height:1.7;color:#A9AEB8">Pacientes de todo o Brasil operam no HP+, em Campo Grande (MS). O hospital tem assistência de viagem e hotelaria para quem vem de fora, e a equipe organiza datas, hospedagem e acompanhamento com você.</p>
 </div>
-<ol class="rv" style="flex:1.4 1 520px;min-width:0;list-style:none;margin:0;padding:0">
-<li style="display:flex;align-items:baseline;gap:28px;padding:22px 0;border-top:1px solid #2A2E36"><span style="font-size:13px;color:#7D828C;min-width:28px">01</span><span class="sf" style="font-size:clamp(40px,4.6vw,68px);line-height:1;font-weight:300">Planeje.</span><span class="hide-m" style="margin-left:auto;font-size:14px;color:#A9AEB8;max-width:220px;text-align:right">Datas de consulta, cirurgia e retorno</span></li>
-<li style="display:flex;align-items:baseline;gap:28px;padding:22px 0;border-top:1px solid #2A2E36"><span style="font-size:13px;color:#7D828C;min-width:28px">02</span><span class="sf" style="font-size:clamp(40px,4.6vw,68px);line-height:1;font-weight:300">Chegue.</span><span class="hide-m" style="margin-left:auto;font-size:14px;color:#A9AEB8;max-width:220px;text-align:right">Hospedagem organizada perto do hospital</span></li>
-<li style="display:flex;align-items:baseline;gap:28px;padding:22px 0;border-top:1px solid #2A2E36"><span style="font-size:13px;color:#7D828C;min-width:28px">03</span><span class="sf" style="font-size:clamp(40px,4.6vw,68px);line-height:1;font-weight:300"><em style="color:#E2CBA1">Recupere-se.</em></span><span class="hide-m" style="margin-left:auto;font-size:14px;color:#A9AEB8;max-width:220px;text-align:right">Acompanhamento de perto nos primeiros dias</span></li>
-<li style="display:flex;align-items:baseline;gap:28px;padding:22px 0;border-top:1px solid #2A2E36;border-bottom:1px solid #2A2E36"><span style="font-size:13px;color:#7D828C;min-width:28px">04</span><span class="sf" style="font-size:clamp(40px,4.6vw,68px);line-height:1;font-weight:300">Volte.</span><span class="hide-m" style="margin-left:auto;font-size:14px;color:#A9AEB8;max-width:220px;text-align:right">Canal direto com a equipe, de casa</span></li>
+<ol class="steps rv" style="flex:1.4 1 520px;min-width:0">
+<li><span class="k">01</span><span class="w">Planeje.</span><span class="d">Datas de consulta, cirurgia e retorno</span></li>
+<li><span class="k">02</span><span class="w">Chegue.</span><span class="d">Hospedagem organizada perto do hospital</span></li>
+<li><span class="k">03</span><span class="w"><em style="color:#E2CBA1">Recupere-se.</em></span><span class="d">Acompanhamento de perto nos primeiros dias</span></li>
+<li><span class="k">04</span><span class="w">Volte.</span><span class="d">Canal direto com a equipe, de casa</span></li>
 </ol>
 </div>
 </section>
@@ -238,10 +316,10 @@ html{scroll-behavior:smooth}
 </div>
 <div class="pad rv" style="flex:1 1 520px;min-width:0;padding:120px 72px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center">
 <h2 class="sf" style="margin:0;font-size:clamp(42px,4.6vw,68px);line-height:1;font-weight:300">20 anos dedicados<br>a uma coisa só: <em style="color:#8A6E43">a face.</em></h2>
-<p style="margin:32px 0 0;max-width:520px;font-size:17px;line-height:1.75;color:#4A4E57">Cirurgião bucomaxilofacial, com especializações fora do país e pioneirismo no Deep Plane Facelift no Brasil. Fundou o HP+ para operar seus pacientes na estrutura em que ele mesmo confia.</p>
+<p style="margin:32px 0 0;max-width:520px;font-size:17px;line-height:1.75;color:#4A4E57">Cirurgião da face, com especializações fora do país e pioneirismo no Deep Plane Facelift no Brasil. Fundou o HP+ para operar seus pacientes na estrutura em que ele mesmo confia.</p>
 <dl style="margin:44px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;max-width:520px">
 <div><dt style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6E5A3A">Experiência</dt><dd style="margin:8px 0 0;font-size:16px">20 anos em cirurgia da face</dd></div>
-<div><dt style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6E5A3A">Especialidade</dt><dd style="margin:8px 0 0;font-size:16px">CTBMF</dd></div>
+<div><dt style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6E5A3A">Atuação</dt><dd style="margin:8px 0 0;font-size:16px">Face, pescoço e olhar</dd></div>
 <div><dt style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6E5A3A">Hospital</dt><dd style="margin:8px 0 0;font-size:16px">Fundador do HP+</dd></div>
 <div><dt style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6E5A3A">Comunidade</dt><dd style="margin:8px 0 0;font-size:16px">169 mil no Instagram</dd></div>
 </dl>
@@ -264,11 +342,14 @@ html{scroll-behavior:smooth}
 <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:30px 0"><span class="sf" style="font-size:clamp(26px,2.6vw,36px);font-weight:400">Quanto tempo até voltar à rotina?</span><span class="sign" aria-hidden="true" style="font-size:28px;color:#8A6E43;font-weight:300"></span></summary>
 <p style="margin:0;padding:0 0 32px;max-width:720px;font-size:17px;line-height:1.75;color:#4A4E57">Varia de pessoa para pessoa e do que for feito. Você sai da consulta com um cronograma de recuperação para o seu caso, inclusive para organizar trabalho e viagem.</p>
 </details>
-<details class="faq" style="border-top:1px solid #B9AC95">
+<details class="faq" style="border-top:1px solid #B9AC95;border-bottom:1px solid #B9AC95">
 <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:30px 0"><span class="sf" style="font-size:clamp(26px,2.6vw,36px);font-weight:400">As cicatrizes aparecem?</span><span class="sign" aria-hidden="true" style="font-size:28px;color:#8A6E43;font-weight:300"></span></summary>
 <p style="margin:0;padding:0 0 32px;max-width:720px;font-size:17px;line-height:1.75;color:#4A4E57">As incisões são planejadas em dobras e contornos naturais, como ao redor da orelha. A cicatrização também depende de cada organismo e dos cuidados no pós.</p>
 </details>
-
+<div style="margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px">
+<a href="formulario.html" class="btn faq-cta" data-cta>Quero receber as datas da agenda <span aria-hidden="true">→</span></a>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#4A4E57">Ficou alguma dúvida? Ela também pode ser tirada na avaliação.</p>
+</div>
 </div>
 </section>
 
@@ -288,17 +369,18 @@ html{scroll-behavior:smooth}
 <img src="assets/dr-retrato.webp" alt="" style="width:96px;height:96px;object-fit:cover;object-position:top;border-radius:50%;background:#2A2F38">
 <h2 class="sf" style="margin:36px 0 0;font-size:clamp(46px,5.6vw,84px);line-height:.96;font-weight:300">A próxima agenda sai <em style="color:#E2CBA1">primeiro no grupo.</em></h2>
 <p style="margin:30px 0 0;max-width:520px;font-size:18px;line-height:1.7;color:#C9CCD2">Responda quatro perguntas rápidas sobre o seu caso e receba o acesso ao grupo com a condição exclusiva.</p>
-<a href="formulario.html" class="btn" style="margin-top:44px;min-height:62px;padding:0 44px">Quero entrar no grupo <span aria-hidden="true">→</span></a>
+<a href="formulario.html" class="btn" style="margin-top:44px;min-height:62px;padding:0 44px">Quero receber as datas da agenda <span aria-hidden="true">→</span></a>
 <p style="margin:22px 0 0;font-size:14px;color:#7D828C">Grupo de avisos: a visibilidade do seu número depende das configurações do WhatsApp e do grupo.</p>
 </div>
 </section>
 
-<footer class="pad" style="background:#0B0D10;padding:56px;color:#7D828C;font-size:13px;line-height:1.7;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px">
-<div><div class="sf" style="font-size:26px;color:#F2EEE7">Rodrigo de Paula</div><div>Cirurgião bucomaxilofacial · Especialista em CTBMF</div></div>
-<div style="max-width:460px"><div style="color:#C9CCD2">HP+ · Hospital Pensado em Você · Rua 11 de Setembro, 471 · Vila Rosa Pires</div><div>Os resultados variam de pessoa para pessoa. A indicação de qualquer procedimento depende de avaliação individual. <a href="privacidade.html" style="color:#A9AEB8">Política de Privacidade</a></div></div>
+<footer class="pad site-foot" style="background:#0B0D10;padding:56px;color:#7D828C;font-size:13px;line-height:1.7;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px">
+<div><div class="sf" style="font-size:26px;color:#F2EEE7">Rodrigo de Paula</div><div>Cirurgião da face · Deep Plane Facelift</div></div>
+<div style="max-width:460px"><div style="color:#C9CCD2">HP+ · Hospital Pensado em Você · Rua 11 de Setembro, 471 · Vila Rosa Pires · Campo Grande – MS</div><div>Os resultados variam de pessoa para pessoa. A indicação de qualquer procedimento depende de avaliação individual. <a href="privacidade.html" style="color:#A9AEB8">Política de Privacidade</a></div></div>
 </footer>
 
 </div>
-<script src="assets/js/site.js" defer></script>
+<div class="mcta" id="mcta" aria-hidden="true"><a href="formulario.html" class="btn" tabindex="-1">Quero receber as datas da agenda <span aria-hidden="true">→</span></a></div>
+<script src="assets/js/site.js?v=2" defer></script>
 </body>
 </html>
